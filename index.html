@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vivaan Bhai</title>
+<title>Vivaan Bhai VIP</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: 'Roboto', sans-serif;
-    background: linear-gradient(135deg, #000000, #1a1a1a);
+    background: linear-gradient(135deg, #0a0a0a, #1c1c1c);
     color: #FFD700;
     display: flex;
     flex-direction: column;
@@ -18,27 +18,41 @@
     justify-content: center;
     height: 100vh;
     text-align: center;
+    overflow: hidden;
   }
 
-  .logo {
-    margin-bottom: 40px;
-  }
   .logo img {
     max-width: 180px;
+    margin-bottom: 30px;
   }
 
   h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
+    font-size: 3rem;
+    font-weight: 800;
     color: #FFD700;
-    text-shadow: 2px 2px 5px #000;
-    margin-bottom: 30px;
+    text-shadow: 0 0 10px #FFD700, 0 0 20px #FFA500, 0 0 30px #FFD700;
+    margin-bottom: 40px;
+  }
+
+  .vip-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: left;
+    max-width: 600px;
+    line-height: 2.2rem;
+    margin-bottom: 50px;
+  }
+
+  .vip-text span.tick {
+    color: #00FF00;
+    text-shadow: 0 0 8px #00FF00, 0 0 15px #00FF00;
+    margin-right: 8px;
   }
 
   .timer-title {
     font-size: 1.5rem;
-    margin-bottom: 10px;
     font-weight: 500;
+    margin-bottom: 10px;
   }
 
   .timer {
@@ -50,6 +64,7 @@
     border: 2px solid #FFD700;
     margin-bottom: 40px;
     display: inline-block;
+    text-shadow: 0 0 10px #FFD700;
   }
 
   .btn {
@@ -65,12 +80,12 @@
     display: inline-flex;
     align-items: center;
     transition: all 0.3s ease;
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
   }
 
   .btn:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
   }
 
   .btn img {
@@ -79,8 +94,9 @@
     margin-right: 10px;
   }
 
-  @media(max-width: 600px){
+  @media(max-width: 700px){
     h1 { font-size: 2rem; }
+    .vip-text { font-size: 1.2rem; line-height: 1.8rem; }
     .timer { font-size: 1.5rem; padding: 12px 25px; }
     .btn { padding: 15px 30px; font-size: 1rem; }
   }
@@ -94,6 +110,13 @@
 
 <h1>Vivaan Bhai</h1>
 
+<div class="vip-text">
+  <div><span class="tick">&#10004;</span> Match Insights & Updates</div>
+  <div><span class="tick">&#10004;</span> Accurate Report With 95% Accuracy</div>
+  <div><span class="tick">&#10004;</span> Strong Pre-Match Analysis</div>
+  <div><span class="tick">&#10004;</span> Limited VIP Slots • Join Now</div>
+</div>
+
 <div class="timer-title">VIP Joining Ends In</div>
 <div id="timer" class="timer">00:50</div>
 
@@ -104,7 +127,7 @@
 
 <script>
   // Countdown Timer
-  let timeLeft = 50; // 50 seconds
+  let timeLeft = 50; 
   const timer = document.getElementById('timer');
 
   const countdown = setInterval(() => {
