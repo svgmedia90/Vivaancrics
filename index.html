@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivaan Bhai</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* PARTICLES BACKGROUND */
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background-image:radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+background-size:40px 40px;
+animation:moveParticles 20s linear infinite;
+z-index:0;
+}
+
+@keyframes moveParticles{
+from{transform:translate(0,0);}
+to{transform:translate(-200px,-200px);}
+}
+
+.container{
+position:relative;
+z-index:1;
+max-width:400px;
+padding:30px;
+}
+
+/* LOGO GLOW CIRCLE */
+.logo-wrapper{
+width:140px;
+height:140px;
+margin:auto;
+border-radius:50%;
+padding:6px;
+background:linear-gradient(45deg,#FFD700,#FFA500,#FFD700);
+animation:rotateGlow 6s linear infinite;
+box-shadow:0 0 25px rgba(255,215,0,0.6);
+}
+
+.logo-wrapper img{
+width:100%;
+height:100%;
+border-radius:50%;
+background:#000;
+}
+
+@keyframes rotateGlow{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+h1{
+margin-top:20px;
+font-size:32px;
+font-weight:800;
+letter-spacing:1px;
+}
+
+.timer-title{
+margin-top:15px;
+font-size:16px;
+opacity:0.8;
+}
+
+#countdown{
+font-size:28px;
+font-weight:700;
+color:#FFD700;
+margin-top:5px;
+}
+
+/* DESCRIPTION */
+.description{
+margin-top:25px;
+}
+
+.desc-line{
+font-size:18px;
+display:flex;
+justify-content:center;
+align-items:center;
+animation:fadeUp 1s ease forwards;
+}
+
+.tick{
+font-size:20px;
+margin-right:10px;
+background:linear-gradient(45deg,#FFD700,#FFA500,#FFD700);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 10px rgba(255,215,0,0.9);
+animation:glowPulse 1.5s infinite alternate;
+}
+
+@keyframes glowPulse{
+from{filter:brightness(1);}
+to{filter:brightness(1.6);}
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* TELEGRAM BUTTON */
+.join-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+margin-top:30px;
+padding:15px 30px;
+font-size:16px;
+font-weight:600;
+color:white;
+text-decoration:none;
+border-radius:50px;
+background:linear-gradient(45deg,#0088cc,#00c6ff);
+box-shadow:0 0 20px rgba(0,198,255,0.6);
+transition:0.3s;
+}
+
+.join-btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 30px rgba(0,198,255,0.9);
+}
+
+.join-btn svg{
+width:20px;
+height:20px;
+fill:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo-wrapper">
+<img src="logo.png" alt="Logo">
+</div>
+
+<h1>Vivaan Bhai</h1>
+
+<div class="timer-title">Vip Joining Ends In</div>
+<div id="countdown">50</div>
+
+<div class="description">
+
+<div class="desc-line">
+<span class="tick">✔</span>
+<b>Match Insights & Updates</b>
+</div>
+<br>
+
+<div class="desc-line">
+<span class="tick">✔</span>
+<b>Accurate Report With 95% Accuracy</b>
+</div>
+<br>
+
+<div class="desc-line">
+<span class="tick">✔</span>
+<b>Strong Pre-Match Analysis</b>
+</div>
+<br>
+
+<div class="desc-line">
+<span class="tick">✔</span>
+<b>Limited VIP Slots • Join Now</b>
+</div>
+
+</div>
+
+<a href="https://t.me/+mndEQIt_kQxkY2M9" class="join-btn" target="_blank">
+<svg viewBox="0 0 24 24">
+<path d="M9.04 15.36l-.39 5.48c.56 0 .8-.24 1.08-.53l2.6-2.48 5.39 3.94c.99.55 1.69.26 1.96-.92l3.55-16.66.01-.01c.32-1.5-.54-2.08-1.5-1.72L1.52 9.28c-1.45.56-1.43 1.37-.25 1.74l4.87 1.52 11.3-7.13c.53-.33 1.02-.15.62.18"/>
+</svg>
+Join Telegram Channel
+</a>
+
+</div>
+
+<script>
+let timeLeft = 50;
+let countdown = document.getElementById("countdown");
+
+let timer = setInterval(function(){
+timeLeft--;
+countdown.textContent = timeLeft;
+if(timeLeft <= 0){
+clearInterval(timer);
+countdown.textContent = "Closed";
+}
+},1000);
+</script>
+
+</body>
+</html>
